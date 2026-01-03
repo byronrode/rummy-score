@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --color-border: #000000;
+  --color-muted: #666666;
+  --color-accent: #f5f5f5;
+}
+
+@media (prefers-color-scheme: dark) {
+  @theme {
+    --color-background: #000000;
+    --color-foreground: #ffffff;
+    --color-border: #ffffff;
+    --color-muted: #999999;
+    --color-accent: #1a1a1a;
+  }
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* E-ink friendly high contrast styles */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  border: 2px solid currentColor;
+  font-weight: bold;
+  font-size: 1.125rem;
+  transition: background-color 0.15s, color 0.15s;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:active {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.btn-primary {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.btn-secondary {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid currentColor;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 1.125rem;
+}
+
+.input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-foreground);
+}
+
+.card {
+  border: 2px solid currentColor;
+  padding: 1rem;
+}
+
+/* Score table styling */
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.score-table th,
+.score-table td {
+  border: 1px solid currentColor;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.score-table th {
+  font-weight: bold;
+  background: var(--color-accent);
+}
+
+.score-table tr:nth-child(even) {
+  background: var(--color-accent);
+}
+
+/* Touch-friendly sizing */
+@media (max-width: 640px) {
+  .btn, .input {
+    padding: 1rem;
+    font-size: 1.125rem;
+  }
+}
